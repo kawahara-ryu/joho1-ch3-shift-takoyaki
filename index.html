@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>へんけいタコヤキ司令官 〜RGBと2進数シフトの謎〜</title>
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-pixel-world.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="sf-hud">
+        <div class="sf-hud-left">
+            <span class="sf-form-pill" id="hud-form">HUMAN</span>
+            <div class="sf-cubes" id="cube-bar" aria-label="7文字パワーキューブ">
+                <span data-i="0">R</span><span data-i="1">G</span><span data-i="2">B</span><span data-i="3">B</span><span data-i="4">I</span><span data-i="5">T</span><span data-i="6">S</span>
+            </div>
+        </div>
+        <div class="sf-tools">
+            <button type="button" class="sf-btn" onclick="toraModal.open()">📘 虎の巻</button>
+            <button type="button" id="btn-audio" class="sf-btn" onclick="toggleAudio()">🔇 OFF</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="screen-title" class="screen active">
+            <div class="sf-box">
+                <div class="sf-sub">情報I・第3＆2章 // DUAL-FORM SHIFT &amp; CONTRAST UD LAB</div>
+                <h1>へんけいタコヤキ司令官 〜RGBと2進数シフトの謎〜</h1>
+                <p class="sf-lead">ヒューマン形態（色・文字）⇔ マシン形態（2進・16進）を一発変形！見えにくい1ドット弾の明度UD改善＆7文字キューブ全点灯を目指せ！</p>
+                <canvas id="sf-title-cv" width="520" height="165"></canvas>
+                <div class="sf-mutter"><strong>たこ焼き司令官：</strong>「開始2秒で背景と同化した謎の点にやられるのはクソUIだタコ…RGBと明度差でスッキリ解決するタコ…」</div>
+                <div class="sf-actions">
+                    <button type="button" id="btn-start" class="sf-btn primary sf-pulse" onclick="startApp()">🔄 変形ラボへ出撃！</button>
+                    <button type="button" class="sf-btn" onclick="toraModal.open()">📘 虎の巻（図解）</button>
+                    <button type="button" class="sf-btn" onclick="startAtStage(4)">📝 共通テスト演習(6問)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-play" class="screen">
+            <nav class="st-tabs" aria-label="ステージ一覧">
+                <button type="button" class="st-tab active" data-st="1" onclick="switchStage(1)">1. 2形態変形RGB</button>
+                <button type="button" class="st-tab" data-st="2" onclick="switchStage(2)">2. 明度UD改善</button>
+                <button type="button" class="st-tab" data-st="3" onclick="switchStage(3)">3. 文字＆補数</button>
+                <button type="button" class="st-tab" data-st="4" onclick="switchStage(4)">4. 共テ演習(6問)</button>
+            </nav>
+
+            <!-- S1: 2形態シフト変形RGBラボ -->
+            <div id="stage-1" class="stage-pane active">
+                <div class="sf-box">
+                    <div class="stage-head">
+                        <h2>🔄 S1：ヒューマン ⇔ マシン 2形態変形RGBラボ</h2>
+                        <span class="st-badge" id="badge-s1">未クリア</span>
+                    </div>
+                    <div class="shift-row">
+                        <button type="button" id="btn-shift-form" class="sf-btn primary" onclick="toggleShiftForm()">🔄 変形シフト（現在：ヒューマン形態）</button>
+                    </div>
+                    <div class="shift-grid">
+                        <canvas id="sf-cv" width="280" height="170"></canvas>
+                        <div class="shift-data" id="shift-data-box"></div>
+                    </div>
+                    <div class="rgb-sliders">
+                        <label>R <strong id="val-r">255</strong> <input type="range" id="sl-r" min="0" max="255" value="255" oninput="updateRgb()"></label>
+                        <label>G <strong id="val-g">128</strong> <input type="range" id="sl-g" min="0" max="255" value="128" oninput="updateRgb()"></label>
+                        <label>B <strong id="val-b">0</strong> <input type="range" id="sl-b" min="0" max="255" value="0" oninput="updateRgb()"></label>
+                    </div>
+                    <div class="sf-mutter mini" id="s1-mission-msg">お題1：<strong>黄色（#FFFF00）</strong> を作って「お題判定」を押すタコ！</div>
+                    <div class="sf-actions">
+                        <button type="button" class="sf-btn emerald" onclick="checkRgbMission()">✅ お題判定！</button>
+                        <button type="button" class="sf-btn" onclick="setRgbPreset(255,255,0)">💛 黄色セット</button>
+                        <button type="button" class="sf-btn" onclick="setRgbPreset(0,255,255)">🩵 シアンセット</button>
+                    </div>
+                    <div class="stage-footer">
+                        <button type="button" class="sf-btn primary" onclick="switchStage(2)">次へ：S2 明度UD改善 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: 伝説の見えにくい1ドット弾 明度UD改善 -->
+            <div id="stage-2" class="stage-pane">
+                <div class="sf-box">
+                    <div class="stage-head">
+                        <h2>👁️ S2：見えにくい「1ドット弾」明度コントラスト＆UD改善</h2>
+                        <span class="st-badge" id="badge-s2">未クリア</span>
+                    </div>
+                    <div class="guide-bar">
+                        初期状態は背景 <code>RGB(175,176,159)</code> に対して敵弾 <code>RGB(176,175,160)</code> でほぼ判別不能！明度差・サイズ・形マーカー（<code>●▲■</code>）を強化してUD化しよう！
+                    </div>
+                    <canvas id="ud-cv" width="520" height="145"></canvas>
+                    <div class="rgb-sliders">
+                        <label>明度差ブースト <strong id="val-ud-lum">0</strong> <input type="range" id="sl-ud-lum" min="0" max="100" value="0" oninput="updateUd()"></label>
+                        <label class="chk-inline"><input type="checkbox" id="chk-ud-shape" onchange="updateUd()"> 形マーク（▲・●）を併用する</label>
+                    </div>
+                    <div class="sf-mutter mini" id="s2-status">現在の視認性：<strong>危険（低コントラスト）</strong> ／ 明度差60以上＆形マークONでUDクリア！</div>
+                    <div id="s2-checks" class="check-grid"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="sf-btn" onclick="switchStage(1)">◀ S1</button>
+                        <button type="button" class="sf-btn primary" onclick="switchStage(3)">次へ：S3 文字＆補数 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: 文字コード & 2の補数 アイテム選択 -->
+            <div id="stage-3" class="stage-pane">
+                <div class="sf-box">
+                    <div class="stage-head">
+                        <h2>🎁 S3：[P]強化 / [B]バリア / [D]罠 アイテム判定</h2>
+                        <span class="st-badge" id="badge-s3">0/3 通過</span>
+                    </div>
+                    <p class="sf-lead">正しい知識（<strong>[P]強化</strong>／<strong>[B]バリア</strong>）だけを拾い、誤答トラップ（<strong>[D]罠</strong>）を避けよう！</p>
+                    <div id="s3-items" class="item-list"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="sf-btn" onclick="switchStage(2)">◀ S2</button>
+                        <button type="button" class="sf-btn primary" onclick="switchStage(4)">次へ：S4 共テ演習(6問) ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: 共通テスト実戦演習 -->
+            <div id="stage-4" class="stage-pane">
+                <div class="sf-box">
+                    <div class="stage-head">
+                        <h2>📝 S4：共通テスト実戦演習（全6問・図解＆絞込ガイド）</h2>
+                        <span class="st-badge" id="badge-s4">0 / 6 問</span>
+                    </div>
+                    <p class="sf-lead">全6問すべて中立SVG図解付き・<code>💡 絞込ガイド</code>（誤答2択カット＆理由）対応！</p>
+                    <div id="quiz-list"></div>
+                    <div class="sf-actions" style="margin-top:12px;">
+                        <button type="button" id="btn-finish-game" class="sf-btn primary" onclick="showClear()">🏆 変形ミッション完了＆あいことば</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-clear" class="screen">
+            <div class="sf-box">
+                <h2>🏆 DUAL-FORM SHIFT COMPLETE!!</h2>
+                <div class="clear-stats">
+                    <div class="c-stat"><span>キューブ点灯</span><strong id="clear-cubes">0/7</strong></div>
+                    <div class="c-stat"><span>クリア段階</span><strong id="clear-stages">0/4</strong></div>
+                    <div class="c-stat"><span>共テ演習</span><strong id="clear-quiz">0/6</strong></div>
+                </div>
+                <div class="sf-mutter"><strong>たこ焼き司令官：</strong>「RGBも文字コードも明度UDも完全把握タコ…紅しょうが添えて14時間爆睡するタコ…」</div>
+                <div id="passcode-slot"></div>
+                <div class="sf-actions" style="margin-top:12px;">
+                    <button type="button" class="sf-btn primary" onclick="switchStage(4); showScreen('screen-play');">📝 演習を見直す</button>
+                    <button type="button" class="sf-btn" onclick="restartApp()">🔁 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-pixel-world.js"></script>
+    <script src="./lego-calc.js"></script>
+    <script src="./lego-ninjutsu.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
