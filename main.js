@@ -238,8 +238,29 @@ const toraModal = LegoUI.createToraModal({
 const quizDataRaw = [
     {
         title: 'Q1. 加法混色 RGB(255, 255, 0) の色',
+        conceptCard: {"img": "./card_rgb_cmy.jpg", "title": "🔦 1コマ図解：光(RGB)は混ぜると白、絵具(CMY)は混ぜると黒！", "caption": "赤＋緑＝黄、赤＋緑＋青＝白！ディスプレイは加法混色RGBだよ。"},
         text: '図のように赤(R)と緑(G)を最大、青(B)を0にしたときの表示色と16進表記はどれか。',
-        svg: '<svg viewBox="0 0 380 60" width="100%" style="max-width:380px;"><rect x="26" y="12" width="90" height="36" rx="5" fill="#DC2626"/><text x="71" y="34" fill="#FFF" font-size="11" text-anchor="middle">R: 255(FF)</text><rect x="144" y="12" width="90" height="36" rx="5" fill="#16A34A"/><text x="189" y="34" fill="#FFF" font-size="11" text-anchor="middle">G: 255(FF)</text><rect x="262" y="12" width="90" height="36" rx="5" fill="#0F172A" stroke="#64748B"/><text x="307" y="34" fill="#94A3B8" font-size="11" text-anchor="middle">B: 0 (00)</text></svg>',
+        guideHint: '光の三原色で「赤＋緑」を混ぜると何色になるかな？16進コードの順番 #RRGGBB もチェックしよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図1：光の三原色（RGB）成分スライダと 16進カラーコード</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 112" role="img" aria-label="R=255, G=255, B=0の加法混色図">
+                <rect x="0" y="0" width="560" height="112" rx="6" fill="#0B152B"/>
+                <rect x="24" y="20" width="136" height="52" rx="8" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                <text x="92" y="43" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">R：255</text>
+                <text x="92" y="62" fill="#FEE2E2" font-size="11" font-family="Consolas" text-anchor="middle">16進 = FF</text>
+                <text x="176" y="52" fill="#FEF08A" font-size="20" font-weight="bold" text-anchor="middle">+</text>
+                <rect x="192" y="20" width="136" height="52" rx="8" fill="#16A34A" stroke="#86EFAC" stroke-width="2"/>
+                <text x="260" y="43" fill="#FFF" font-size="13" font-weight="bold" text-anchor="middle">G：255</text>
+                <text x="260" y="62" fill="#DCFCE7" font-size="11" font-family="Consolas" text-anchor="middle">16進 = FF</text>
+                <text x="344" y="52" fill="#FEF08A" font-size="20" font-weight="bold" text-anchor="middle">+</text>
+                <rect x="360" y="20" width="136" height="52" rx="8" fill="#0F172A" stroke="#64748B" stroke-width="2"/>
+                <text x="428" y="43" fill="#94A3B8" font-size="13" font-weight="bold" text-anchor="middle">B：0</text>
+                <text x="428" y="62" fill="#64748B" font-size="11" font-family="Consolas" text-anchor="middle">16進 = 00</text>
+                <text x="280" y="96" fill="#FEF08A" font-size="12" font-weight="bold" text-anchor="middle">16進コード表記： # [RR][GG][BB] ＝ ［ ？ ］</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['表示色はシアンで #00FFFF', '表示色は黄色で #FFFF00', '表示色はマゼンタで #FF00FF', '表示色は白色で #FFFFFF'],
         ans: 1, exp: '光の三原色（加法混色）で R+G = 黄色（#FFFF00）になります。',
         elimReasons: {
@@ -251,7 +272,33 @@ const quizDataRaw = [
     {
         title: 'Q2. RGB近接色のコントラスト（2025第2回共テ模試型）',
         text: '図の2色 <code>RGB(175,176,159)</code> と <code>RGB(176,175,160)</code> を並べた時の見え方として適切なものはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="36" y="10" width="144" height="36" rx="4" fill="rgb(175,176,159)"/><text x="108" y="32" fill="#0F172A" font-size="10" text-anchor="middle">(175,176,159)</text><rect x="200" y="10" width="144" height="36" rx="4" fill="rgb(176,175,160)"/><text x="272" y="32" fill="#0F172A" font-size="10" text-anchor="middle">(176,175,160)</text></svg>',
+        guideHint: '255段階のうち、すべての成分がたった「1」しか違わないと人間の目にはどう見えるかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図2 ＆ 表2：並べた2色の RGB 成分差比較</div>
+        <div class="mock-vis-dual">
+            <div class="mock-vis-svg-box">
+                <svg viewBox="0 0 300 96" role="img" aria-label="非常に近い2つのRGB色見本">
+                    <rect x="0" y="0" width="300" height="96" rx="6" fill="#0B152B"/>
+                    <rect x="18" y="18" width="124" height="56" rx="5" fill="rgb(175,176,159)" stroke="#CBD5E1"/>
+                    <text x="80" y="50" fill="#0F172A" font-size="10.5" font-weight="bold" text-anchor="middle">(175,176,159)</text>
+                    <rect x="158" y="18" width="124" height="56" rx="5" fill="rgb(176,175,160)" stroke="#CBD5E1"/>
+                    <text x="220" y="50" fill="#0F172A" font-size="10.5" font-weight="bold" text-anchor="middle">(176,175,160)</text>
+                    <text x="150" y="88" fill="#CBD5E1" font-size="9.5" text-anchor="middle">左と右の色を実際に見比べてみよう！</text>
+                </svg>
+            </div>
+            <div class="mock-tbl-box">
+                <div class="mock-tbl-head">表2：成分ごとの差</div>
+                <table class="mock-tbl">
+                    <thead><tr><th>成分</th><th>色A</th><th>色B</th><th>差</th></tr></thead>
+                    <tbody>
+                        <tr><td>R</td><td>175</td><td>176</td><td>±1</td></tr>
+                        <tr><td>G</td><td>176</td><td>175</td><td>±1</td></tr>
+                        <tr><td>B</td><td>159</td><td>160</td><td>±1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>`,
         opts: ['強い明度差で鮮明に見える', '差が小さくほぼ単色に見える', '赤と青に完全分離して見える', '常に黒一色として表示される'],
         ans: 1, exp: 'R・G・Bの差がいずれも ±1 しかなく、人間の目にはほぼ単色に見えるため視認性・ノイズ差は出ません。',
         elimReasons: {
@@ -263,7 +310,17 @@ const quizDataRaw = [
     {
         title: 'Q3. ユニバーサルデザインと偽造防止の区別',
         text: '図の工夫のうち、多様な利用者の分かりやすさを高める<strong>ユニバーサルデザイン（UD）</strong>に当たるものはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="20" y="12" width="160" height="32" rx="4" fill="#0F172A" stroke="#22D3EE"/><text x="100" y="32" fill="#FFF" font-size="10" text-anchor="middle">UD：誰にでも見やすい設計</text><rect x="200" y="12" width="160" height="32" rx="4" fill="#0F172A" stroke="#F43F5E"/><text x="280" y="32" fill="#FDA4AF" font-size="10" text-anchor="middle">偽造防止：特殊インキ等</text></svg>',
+        guideHint: '「利用者にとって見やすいか？」という視点で、防犯目的の技術を外していこう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表3：目的による設計の分類（UD vs 偽造防止）</div>
+        <table class="mock-tbl">
+            <thead><tr><th>分類</th><th>主なターゲット</th><th>狙い</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ユニバーサルデザイン (UD)</strong></td><td>すべての利用者（高齢者・外国人等）</td><td>直感的な見やすさ・識別しやすさ</td></tr>
+                <tr><td><strong>偽造防止技術</strong></td><td>真贋チェックを行う機器・担当者</td><td>不正コピーやニセ物作成の阻止</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['紫外線で光る特殊インキ使用', '重要な額面数字を大きく表示', '傾けると光るパールインキ', '肉眼では読めない超極小文字'],
         ans: 1, exp: '重要な情報を大きく明瞭に表示するのがUD。紫外線インキやパールインキは偽造防止が目的です。',
         elimReasons: {
@@ -275,7 +332,19 @@ const quizDataRaw = [
     {
         title: 'Q4. 文字コードと必要ビット数（2026年6月進研模試型）',
         text: '図のように <strong>3000種類</strong> の文字を識別したいとき、必要な最小ビット数とバイト単位の組合せはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="22" y="12" width="100" height="32" rx="4" fill="#0F172A" stroke="#64748B"/><text x="72" y="32" fill="#CBD5E1" font-size="10" text-anchor="middle">11bit=2048種</text><rect x="140" y="12" width="100" height="32" rx="4" fill="#0F172A" stroke="#22D3EE"/><text x="190" y="32" fill="#67E8F9" font-size="10" text-anchor="middle">12bit=4096種</text><rect x="258" y="12" width="100" height="32" rx="4" fill="#0F172A" stroke="#F59E0B"/><text x="308" y="32" fill="#FEF08A" font-size="10" text-anchor="middle">16bit=2Byte</text></svg>',
+        guideHint: '1 Byte ＝ 8 bit なので、12 bit を収めるには何 Byte（8の倍数）が必要になるかも確認しよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表4：ビット数と識別できる文字種類数（2ᵏ 通り）</div>
+        <table class="mock-tbl">
+            <thead><tr><th>ビット数</th><th>表現できる種類数 (2ᵏ)</th><th>3,000種類に足りる？</th></tr></thead>
+            <tbody>
+                <tr><td>10 bit</td><td>1,024 種類</td><td class="ng-mark">不足 ×</td></tr>
+                <tr><td>11 bit</td><td>2,048 種類</td><td class="ng-mark">不足 ×</td></tr>
+                <tr><td>12 bit</td><td>4,096 種類</td><td class="q-blank" data-reveal="足りる ○ (最小2B)">［ ？ ］</td></tr>
+                <tr><td>16 bit (2 Byte)</td><td>65,536 種類</td><td class="ok-mark">余裕 ○</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['11bit以上なので最小1Byte', '12bit以上なので最小2Byte', '10bit以上なので最小1Byte', '24bit以上なので最小3Byte'],
         ans: 1, exp: '2^11=2048 では不足、2^12=4096 で足りるため12bit以上必要→バイト単位では最小 2Byte（16bit）です。',
         elimReasons: {
@@ -287,7 +356,23 @@ const quizDataRaw = [
     {
         title: 'Q5. Unicode の性質と文字化け',
         text: '世界の文字を統合した文字コード <code>Unicode</code> に関する記述として<strong>誤っている</strong>ものはどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><text x="190" y="31" fill="#67E8F9" font-size="11" font-family="Consolas" text-anchor="middle">UTF-8 / Unicode ⇔ 他文字コード変換</text></svg>',
+        guideHint: 'この問は「誤っている」ものを選ぶよ！「絶対に〜ない」のような言い切りを疑おう。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図5：Unicode ⇔ 他の文字コード変換時の注意点</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 112" role="img" aria-label="Unicodeと他文字コードの文字集合差による文字化け図">
+                <rect x="0" y="0" width="560" height="112" rx="6" fill="#0B152B"/>
+                <rect x="24" y="18" width="210" height="68" rx="10" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+                <text x="129" y="43" fill="#E0F2FE" font-size="12" font-weight="bold" text-anchor="middle">Unicode（超広範囲）</text>
+                <text x="129" y="65" fill="#93C5FD" font-size="10.5" text-anchor="middle">世界の文字・記号・絵文字</text>
+                <text x="280" y="57" fill="#FACC15" font-size="18" font-weight="bold" text-anchor="middle">⇔</text>
+                <rect x="326" y="18" width="210" height="68" rx="10" fill="#2A1215" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="431" y="43" fill="#FFE4E6" font-size="12" font-weight="bold" text-anchor="middle">古い／別文字コード</text>
+                <text x="431" y="65" fill="#FDA4AF" font-size="10.5" text-anchor="middle">未収録の文字が存在することも…</text>
+                <text x="280" y="102" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">※ 設問は「誤っているもの」を選ぶ問題！</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['記号にもコードが割当される', '変換しても文字化けは起きない', '新文字の追加や改訂が行われる', '多言語を1つの体系で扱えるよ'],
         ans: 1, exp: 'Unicodeに存在しても他の文字コードに無い文字を変換すると文字化けが起きます。',
         elimReasons: {
@@ -299,7 +384,24 @@ const quizDataRaw = [
     {
         title: 'Q6. 4bit「2の補数」表現の範囲（2025第1回共テ模試型）',
         text: '図のように 4bit の2の補数で負の数まで表すとき、表現できる整数の範囲として正しいものはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="28" y="12" width="150" height="32" rx="4" fill="#7F1D1D" stroke="#F43F5E"/><text x="103" y="32" fill="#FEE2E2" font-size="11" font-family="Consolas" text-anchor="middle">最小: 1000 (-8)</text><rect x="202" y="12" width="150" height="32" rx="4" fill="#14532D" stroke="#22C55E"/><text x="277" y="32" fill="#DCFCE7" font-size="11" font-family="Consolas" text-anchor="middle">最大: 0111 (+7)</text></svg>',
+        guideHint: '4bitで表現できるのは全部で 2⁴＝16通り。0を含めた個数が16個になる範囲を選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図6：4bit 符号付き整数（2の補数）の表現数直線（計16通り）</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 116" role="img" aria-label="4bit 2の補数の表現範囲数直線">
+                <rect x="0" y="0" width="560" height="116" rx="6" fill="#0B152B"/>
+                <rect x="36" y="34" width="256" height="30" rx="5" fill="rgba(239,68,68,0.2)" stroke="#FB7185" stroke-width="1.8"/>
+                <text x="164" y="54" fill="#FFE4E6" font-size="11.5" font-weight="bold" text-anchor="middle">負の数：8個（1000 〜 1111）</text>
+                <rect x="292" y="34" width="32" height="30" rx="3" fill="#334155" stroke="#94A3B8"/>
+                <text x="308" y="54" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">0</text>
+                <rect x="324" y="34" width="200" height="30" rx="5" fill="rgba(16,185,129,0.2)" stroke="#34D399" stroke-width="1.8"/>
+                <text x="424" y="54" fill="#DCFCE7" font-size="11.5" font-weight="bold" text-anchor="middle">正の数：7個（0001 〜 0111）</text>
+                <text x="36" y="88" fill="#FDA4AF" font-size="12" font-family="Consolas" font-weight="bold">最小：1000 (-8)</text>
+                <text x="524" y="88" fill="#86EFAC" font-size="12" font-family="Consolas" font-weight="bold" text-anchor="end">最大：0111 (+7)</text>
+                <text x="280" y="106" fill="#FEF08A" font-size="10" text-anchor="middle">※ 0 を正側に入れるので、負の数が正の数より1個だけ多い！</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['表現範囲は -7 〜 +8 である', '表現範囲は -8 〜 +7 である', '表現範囲は -8 〜 +8 である', '表現範囲は 0 〜 +15 である'],
         ans: 1, exp: '4bit 2の補数では 0111=+7 が最大、1000=-8 が最小となり、負の数が正の数より1個多いです。',
         elimReasons: {
